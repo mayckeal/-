@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-05-24T00:00:00.000Z" agent="Claude" version="22.0.0">
+  <diagram id="minesweeper-algo" name="Схема алгоритма работы системы">
+    <mxGraphModel dx="2400" dy="1600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ════════════════════════════════════════════════ -->
+        <!--  ВЕРХНЯЯ СТРОКА: ПУСК + ПОДГОТОВКА ОДИНОЧНОЙ     -->
+        <!-- ════════════════════════════════════════════════ -->
+
+        <mxCell id="n01" value="Начало" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="80" width="140" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="n02" value="Подключение к серверу,&#10;отображение главного меню" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="280" y="75" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n03" value="Выбор действия?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="500" y="65" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n04" value="Открытие экрана&#10;одиночной игры" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="720" y="75" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n05" value="Ввод параметров поля:&#10;rows, cols, mines" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="940" y="75" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n06" value="Запрос new_game&#10;на сервер" style="shape=process;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="75" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n07" value="Получено начальное&#10;состояние поля" style="shape=document;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1380" y="75" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n08" value="Отрисовка поля,&#10;старт таймера" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="75" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n09" value="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1890" y="85" width="40" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ════════════════════════════════════════════════ -->
+        <!--  СТРОКА 1: ИГРОВОЙ ЦИКЛ ОДИНОЧНОЙ (справа налево)-->
+        <!-- ════════════════════════════════════════════════ -->
+
+        <mxCell id="n11" value="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1890" y="215" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="n12" value="Действие игрока?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1620" y="195" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n13" value="Запрос open_cell&#10;на сервер" style="shape=process;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="205" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n14" value="Получен ответ&#10;со статусом игры" style="shape=document;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="205" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n15" value="Статус игры?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="960" y="195" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n16" value="Обновление&#10;открытых ячеек поля" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="740" y="205" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n17" value="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="570" y="215" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="n10" value="M" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="215" width="40" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Конец (от Выход из главного меню) -->
+        <mxCell id="n54" value="Конец" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="370" width="140" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ════════════════════════════════════════════════ -->
+        <!--  СТРОКА 2: ПКМ-ВЕТКА И «ПОБЕДА/ПОРАЖЕНИЕ»        -->
+        <!-- ════════════════════════════════════════════════ -->
+
+        <mxCell id="n18" value="Запрос flag_cell&#10;на сервер" style="shape=process;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1610" y="335" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n19" value="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1890" y="345" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="n20" value="Остановка таймера,&#10;отображение оверлея&#10;«Победа»/«Поражение»" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="940" y="335" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ════════════════════════════════════════════════ -->
+        <!--  СТРОКА 3: «ИГРАТЬ СНОВА?» + ВОЗВРАТ В МЕНЮ      -->
+        <!-- ════════════════════════════════════════════════ -->
+
+        <mxCell id="n22" value="Нажата кнопка&#10;«Играть снова»?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="960" y="455" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n23" value="Возврат в&#10;главное меню" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="740" y="465" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n24" value="M" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="570" y="475" width="40" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- M-соединитель для ветки «Назад» от n12 -->
+        <mxCell id="n21" value="M" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1700" y="475" width="40" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ════════════════════════════════════════════════ -->
+        <!--  СТРОКИ 4-5: МУЛЬТИПЛЕЕР - МЕНЮ И ВЕТКИ          -->
+        <!-- ════════════════════════════════════════════════ -->
+
+        <mxCell id="n25" value="Открытие меню&#10;мультиплеера" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="500" y="595" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n26" value="Создать комнату&#10;или войти?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="500" y="715" width="180" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Создать (вправо) -->
+        <mxCell id="n27" value="Ввод имени, размера&#10;поля, кол-ва игроков" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="740" y="725" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n28" value="Запрос create_room&#10;на сервер" style="shape=process;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="950" y="725" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n29" value="3" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="735" width="40" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Войти (вниз) -->
+        <mxCell id="n30" value="Ввод имени&#10;и кода комнаты" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="500" y="855" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n31" value="Запрос join_room&#10;на сервер" style="shape=process;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="490" y="985" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n32" value="3" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="570" y="1125" width="40" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ════════════════════════════════════════════════ -->
+        <!--  ЭКРАН ОЖИДАНИЯ (правая часть, строки 5-7)       -->
+        <!-- ════════════════════════════════════════════════ -->
+
+        <mxCell id="n33" value="3" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="735" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="n34" value="Экран ожидания:&#10;код комнаты,&#10;список игроков" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="715" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n35" value="Получено push-событие:&#10;waiting_update / game_started" style="shape=document;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="855" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n36" value="Игра&#10;началась?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1620" y="975" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n37" value="Старт игры MP,&#10;запуск таймера" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1380" y="985" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n38" value="4" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="995" width="40" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ════════════════════════════════════════════════ -->
+        <!--  ИГРОВОЙ ЦИКЛ МУЛЬТИПЛЕЕРА (строки 8-9)          -->
+        <!-- ════════════════════════════════════════════════ -->
+
+        <mxCell id="n39" value="4" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="130" y="1125" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="n40" value="Сейчас&#10;мой ход?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="280" y="1105" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n41" value="Запрос хода:&#10;room_open_cell / flag_cell" style="shape=process;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="490" y="1115" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n42" value="Блокировка поля,&#10;ожидание push-события" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="280" y="1245" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n43" value="Получено push-событие&#10;room_update" style="shape=document;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="740" y="1115" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n44" value="Статус игры?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="960" y="1105" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n45" value="4" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="790" y="1255" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="n47" value="Оверлей&#10;«Игрок покинул игру»" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="1115" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n46" value="Финальный экран:&#10;счёт, медали" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="960" y="1245" width="180" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ════════════════════════════════════════════════ -->
+        <!--  ФИНАЛ MP: ГОЛОСОВАНИЕ ЗА РЕСТАРТ / ВЫХОД        -->
+        <!-- ════════════════════════════════════════════════ -->
+
+        <mxCell id="n48" value="Голосовать&#10;за рестарт?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="1235" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n49" value="Запрос vote_restart&#10;на сервер" style="shape=process;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="1245" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n50" value="4" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1670" y="1255" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="n51" value="Запрос leave_room,&#10;возврат в меню" style="shape=process;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="1395" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n52" value="M" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="1405" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="n53" value="M" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="1405" width="40" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ════════════════════════════════════════════════ -->
+        <!--                      СТРЕЛКИ                     -->
+        <!-- ════════════════════════════════════════════════ -->
+
+        <!-- Top row -->
+        <mxCell id="e01" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;" edge="1" parent="1" source="n01" target="n02"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e02" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;" edge="1" parent="1" source="n02" target="n03"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e03" value="Одиночная" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;" edge="1" parent="1" source="n03" target="n04"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e04" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;" edge="1" parent="1" source="n04" target="n05"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e05" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;" edge="1" parent="1" source="n05" target="n06"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e06" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;" edge="1" parent="1" source="n06" target="n07"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e07" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;" edge="1" parent="1" source="n07" target="n08"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e08" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;" edge="1" parent="1" source="n08" target="n09"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- «Выход» из главного меню -->
+        <mxCell id="e09" value="Выход" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n03" target="n54"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- (M) соединитель целевой → главное меню -->
+        <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="n10" target="n02"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Solo game loop -->
+        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="n11" target="n12"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e12" value="ЛКМ" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n12" target="n13"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;" edge="1" parent="1" source="n13" target="n14"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;" edge="1" parent="1" source="n14" target="n15"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e15" value="active" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n15" target="n16"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n16" target="n17"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- ПКМ ветка -->
+        <mxCell id="e17" value="ПКМ" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n12" target="n18"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n18" target="n19"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Назад → M -->
+        <mxCell id="e19" value="Назад" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n12" target="n21"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- won/lost — обе ветки сходятся в n20 -->
+        <mxCell id="e20" value="won" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n15" target="n20"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e21" value="lost" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=0;exitY=1;exitDx=-0.1;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n15" target="n20"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Играть снова? -->
+        <mxCell id="e22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n20" target="n22"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e23" value="Да" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="n22" target="n06"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e24" value="Нет" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n22" target="n23"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n23" target="n24"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Multi: от n03 «Мультиплеер» вниз к n25 -->
+        <mxCell id="e30" value="Мультиплеер" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n03" target="n25"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;" edge="1" parent="1" source="n25" target="n26"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Создать -->
+        <mxCell id="e32" value="Создать" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n26" target="n27"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;" edge="1" parent="1" source="n27" target="n28"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e34" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;" edge="1" parent="1" source="n28" target="n29"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Войти -->
+        <mxCell id="e35" value="Войти" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n26" target="n30"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;" edge="1" parent="1" source="n30" target="n31"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e37" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;" edge="1" parent="1" source="n31" target="n32"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- (3) → Экран ожидания -->
+        <mxCell id="e40" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;" edge="1" parent="1" source="n33" target="n34"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e41" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;" edge="1" parent="1" source="n34" target="n35"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e42" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;" edge="1" parent="1" source="n35" target="n36"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e43" value="Нет" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n36" target="n35"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e44" value="Да" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n36" target="n37"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e45" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n37" target="n38"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- (4) → Игровой цикл -->
+        <mxCell id="e50" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;" edge="1" parent="1" source="n39" target="n40"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e51" value="Да" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n40" target="n41"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e52" value="Нет" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n40" target="n42"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Оба пути сходятся в n43 (push room_update) -->
+        <mxCell id="e53" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n41" target="n43"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e54" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="n42" target="n43"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="e55" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;" edge="1" parent="1" source="n43" target="n44"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Статус игры? — три ветки -->
+        <mxCell id="e56" value="active" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=0;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n44" target="n45"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e57" value="abandoned" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n44" target="n47"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e58" value="won/lost" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n44" target="n46"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Финал → голосование -->
+        <mxCell id="e59" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n46" target="n48"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Abandoned → M -->
+        <mxCell id="e60" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n47" target="n53"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Рестарт -->
+        <mxCell id="e61" value="Да" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n48" target="n49"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e62" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;" edge="1" parent="1" source="n49" target="n50"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e63" value="Нет" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n48" target="n51"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e64" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n51" target="n52"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

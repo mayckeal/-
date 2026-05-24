@@ -1,0 +1,663 @@
+/* =========================================================================
+   style.css — Сапёр: одиночная + мультиплеер 2-4 игрока
+   ========================================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Teko:wght@400;600&display=swap");
+
+:root {
+  --bg-app:       #1a1f14;
+  --bg-panel:     #2a3020;
+  --bg-cell:      #4a5c3a;
+  --bg-cell-open: #1e2818;
+  --bg-overlay:   rgba(10, 14, 8, 0.94);
+
+  --border-light: #6b7f55;
+  --border-dark:  #141a10;
+  --border-btn:   #8aaa60;
+
+  --color-text:     #c8d8a0;
+  --color-display:  #a0c840;
+  --color-muted:    #607050;
+  --color-danger:   #d04040;
+  --color-win:      #70c840;
+  --color-exploded: #c83030;
+
+  --c1: #4488ff; --c2: #44bb44; --c3: #ff4444; --c4: #2244cc;
+  --c5: #cc2222; --c6: #44cccc; --c7: #882288; --c8: #888888;
+
+  --radius:    4px;
+  --cell-size: clamp(26px, 5vw, 38px);
+  --font-mono: "Share Tech Mono", monospace;
+  --font-head: "Teko", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg-app);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 12px;
+}
+
+/* ── Экраны ─────────────────────────────────────────────────────────────── */
+
+.screen {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  animation: fadeIn 0.2s ease-out;
+}
+.screen.active { display: flex; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Заголовок ──────────────────────────────────────────────────────────── */
+
+h1.game-title {
+  font-family: var(--font-head);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--color-display);
+  text-transform: uppercase;
+  text-shadow: 0 0 18px rgba(160, 200, 64, 0.5);
+}
+
+h1.game-title.small { font-size: clamp(1.4rem, 4vw, 2rem); }
+
+/* ── Кнопки меню ────────────────────────────────────────────────────────── */
+
+.menu-buttons { display: flex; flex-direction: column; gap: 14px; width: 280px; }
+
+.menu-btn {
+  background: transparent;
+  border: 2px solid var(--border-btn);
+  color: var(--color-display);
+  font-family: var(--font-head);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 12px 24px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, transform 0.1s;
+  width: 100%;
+}
+.menu-btn:hover  { background: var(--color-display); color: var(--bg-app); }
+.menu-btn:active { transform: scale(0.97); }
+
+.back-btn {
+  background: none;
+  border: 1px solid var(--color-muted);
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.back-btn:hover { color: var(--color-text); border-color: var(--color-text); }
+
+/* ── Пресеты сложности ──────────────────────────────────────────────────── */
+
+.difficulty-presets {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.difficulty-presets.small .diff-btn { padding: 4px 10px; font-size: 0.9rem; }
+
+.diff-btn {
+  background: transparent;
+  border: 1px solid var(--border-light);
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  padding: 5px 14px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.diff-btn:hover  { border-color: var(--color-display); color: var(--color-display); }
+.diff-btn.active { background: var(--color-display); color: var(--bg-app); border-color: var(--color-display); font-weight: bold; }
+
+/* ── Выбор количества игроков ───────────────────────────────────────────── */
+
+.player-count-selector { display: flex; gap: 6px; margin-top: 4px; }
+
+.pc-btn {
+  width: 36px; height: 36px;
+  background: transparent;
+  border: 1px solid var(--border-light);
+  color: var(--color-muted);
+  font-family: var(--font-head);
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.pc-btn:hover  { border-color: var(--color-display); color: var(--color-display); }
+.pc-btn.active { background: var(--color-display); color: var(--bg-app); border-color: var(--color-display); }
+
+/* ── Ошибки ─────────────────────────────────────────────────────────────── */
+
+.error-msg, #error-msg, #mp-menu-error {
+  display: none;
+  color: var(--color-danger);
+  font-size: 0.8rem;
+  text-align: center;
+  padding: 4px 10px;
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius);
+  background: rgba(208, 64, 64, 0.1);
+  max-width: 340px;
+}
+
+/* ── Игровая панель ─────────────────────────────────────────────────────── */
+
+#screen-solo .panel-top,
+#screen-solo #board { display: none; }
+
+.game-panel {
+  background: var(--bg-panel);
+  border: 2px solid var(--border-light);
+  border-radius: var(--radius);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.06), 0 8px 32px rgba(0,0,0,0.6);
+  padding: 12px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+}
+
+.panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 6px 8px;
+  background: var(--bg-app);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius);
+}
+
+.lcd {
+  font-family: var(--font-mono);
+  font-size: 1.8rem;
+  color: var(--color-display);
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 8px rgba(160, 200, 64, 0.6);
+  min-width: 54px;
+  text-align: center;
+  background: #0d1208;
+  border: 1px solid var(--border-dark);
+  border-radius: 3px;
+  padding: 2px 6px;
+}
+
+.face-display { font-size: 1.6rem; line-height: 1; }
+
+#status-face-btn {
+  background: var(--bg-cell);
+  border: 2px solid var(--border-light);
+  border-radius: 50%;
+  width: 42px; height: 42px;
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s, transform 0.1s;
+}
+#status-face-btn:hover  { background: var(--border-light); }
+#status-face-btn:active { transform: scale(0.92); }
+
+/* ── Настройки (кастомные) ──────────────────────────────────────────────── */
+
+.settings {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.settings label {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.settings input[type="number"] {
+  width: 56px;
+  background: #0d1208;
+  border: 1px solid var(--border-dark);
+  color: var(--color-display);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 3px;
+  border-radius: 3px;
+  outline: none;
+  appearance: textfield;
+}
+.settings input[type="number"]:focus {
+  border-color: var(--color-display);
+  box-shadow: 0 0 6px rgba(160, 200, 64, 0.3);
+}
+
+#new-game-btn {
+  background: transparent;
+  border: 1px solid var(--border-btn);
+  color: var(--color-display);
+  font-family: var(--font-head);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 16px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+#new-game-btn:hover { background: var(--color-display); color: var(--bg-app); }
+
+/* ── Поле ───────────────────────────────────────────────────────────────── */
+
+#board, #mp-board {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 9), var(--cell-size));
+  grid-template-rows:    repeat(var(--rows, 9), var(--cell-size));
+  gap: 2px;
+  background: var(--border-dark);
+  border: 2px solid var(--border-dark);
+  border-radius: var(--radius);
+  user-select: none;
+}
+
+.cell {
+  width: var(--cell-size); height: var(--cell-size);
+  background: var(--bg-cell);
+  border: 1px solid var(--border-light);
+  border-radius: 2px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: calc(var(--cell-size) * 0.5);
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,0.12), inset -1px -1px 0 rgba(0,0,0,0.3);
+  transition: background 0.08s;
+}
+.cell:hover:not(.open) { background: var(--border-light); }
+.cell.open {
+  background: var(--bg-cell-open);
+  cursor: default;
+  box-shadow: inset 1px 1px 2px rgba(0,0,0,0.5);
+  border-color: var(--border-dark);
+}
+.cell.exploded { background: var(--color-exploded) !important; animation: explode 0.3s ease-out; }
+
+.cell.num-1 { color: var(--c1); } .cell.num-2 { color: var(--c2); }
+.cell.num-3 { color: var(--c3); } .cell.num-4 { color: var(--c4); }
+.cell.num-5 { color: var(--c5); } .cell.num-6 { color: var(--c6); }
+.cell.num-7 { color: var(--c7); } .cell.num-8 { color: var(--c8); }
+
+@keyframes explode {
+  0%   { transform: scale(1);    background: #ff8800; }
+  50%  { transform: scale(1.25); background: #ff2200; }
+  100% { transform: scale(1);    background: var(--color-exploded); }
+}
+
+/* ── Оверлей одиночной игры ─────────────────────────────────────────────── */
+
+#overlay {
+  display: none; position: fixed; inset: 0;
+  background: var(--bg-overlay);
+  z-index: 100;
+  align-items: center; justify-content: center;
+  flex-direction: column; gap: 16px;
+  backdrop-filter: blur(3px);
+}
+#overlay.visible { display: flex; animation: fadeIn 0.25s ease-out; }
+
+#overlay-title {
+  font-family: var(--font-head);
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  font-weight: 600;
+  color: var(--color-display);
+  text-shadow: 0 0 24px rgba(160, 200, 64, 0.6);
+}
+#overlay-message { font-size: 1rem; color: var(--color-muted); }
+#overlay-btn {
+  background: var(--color-display); color: var(--bg-app);
+  border: none; font-family: var(--font-head); font-size: 1.2rem;
+  font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 10px 32px; border-radius: var(--radius);
+  cursor: pointer; transition: filter 0.15s, transform 0.1s;
+}
+#overlay-btn:hover  { filter: brightness(1.15); }
+#overlay-btn:active { transform: scale(0.97); }
+
+/* ── Мультиплеер: карточка ──────────────────────────────────────────────── */
+
+.mp-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 300px;
+}
+
+.mp-card h2 {
+  font-family: var(--font-head);
+  font-size: 1.3rem;
+  color: var(--color-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mp-card label {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mp-card input[type="text"],
+.mp-card input[type="number"] {
+  background: #0d1208;
+  border: 1px solid var(--border-dark);
+  color: var(--color-display);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  padding: 5px 8px;
+  border-radius: 3px;
+  outline: none;
+  width: 100%;
+}
+.mp-card input:focus {
+  border-color: var(--color-display);
+  box-shadow: 0 0 6px rgba(160, 200, 64, 0.3);
+}
+
+.mp-divider { color: var(--color-muted); font-size: 0.85rem; letter-spacing: 0.1em; }
+
+/* ── Ожидание ────────────────────────────────────────────────────────────── */
+
+.waiting-text       { font-size: 0.95rem; color: var(--color-muted); }
+.waiting-text.muted { font-size: 0.8rem; }
+
+.room-code {
+  font-family: var(--font-head);
+  font-size: 3.5rem;
+  font-weight: 600;
+  color: var(--color-display);
+  letter-spacing: 0.3em;
+  text-shadow: 0 0 20px rgba(160, 200, 64, 0.6);
+  background: #0d1208;
+  border: 2px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 10px 24px;
+}
+
+.waiting-players {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  min-height: 28px;
+}
+.waiting-player { font-family: var(--font-head); font-size: 1.1rem; font-weight: 600; }
+.waiting-slot   { color: var(--color-muted); font-family: var(--font-head); font-size: 1.1rem; }
+
+.spinner {
+  width: 36px; height: 36px;
+  border: 3px solid var(--border-light);
+  border-top-color: var(--color-display);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Мультиплеер: шапка и раунд ─────────────────────────────────────────── */
+
+.mp-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.mp-round-badge {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  padding: 3px 14px;
+  font-family: var(--font-head);
+  font-size: 1rem;
+  color: var(--color-muted);
+  letter-spacing: 0.08em;
+}
+
+/* ── Мультиплеер: скорборд (2-4 игрока) ────────────────────────────────── */
+
+.mp-scoreboard {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 600px;
+  width: 100%;
+}
+
+.mp-player-card {
+  background: var(--bg-panel);
+  border: 2px solid var(--border-dark);
+  border-radius: var(--radius);
+  padding: 8px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 100px;
+  flex: 1;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  border-left: 3px solid var(--pcolor, var(--border-light));
+}
+
+.mp-player-card.active-player {
+  border-color: var(--pcolor, var(--color-display));
+  box-shadow: 0 0 10px rgba(160, 200, 64, 0.2);
+}
+
+.mp-player-name {
+  font-size: 0.82rem;
+  color: var(--color-text);
+  text-align: center;
+}
+
+.me-badge {
+  background: var(--pcolor, var(--color-display));
+  color: var(--bg-app);
+  font-size: 0.65rem;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-family: var(--font-head);
+  vertical-align: middle;
+}
+
+.mp-player-score {
+  font-family: var(--font-head);
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--pcolor, var(--color-display));
+  line-height: 1;
+}
+
+.mp-player-wins {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+
+/* ── Чей ход ─────────────────────────────────────────────────────────────── */
+
+.mp-turn-indicator {
+  font-family: var(--font-head);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-align: center;
+}
+.mp-turn-indicator.my-turn    { color: var(--color-win); }
+.mp-turn-indicator.their-turn { color: var(--color-muted); }
+
+/* ── Последнее действие ─────────────────────────────────────────────────── */
+
+.last-action {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  min-height: 1.2em;
+  text-align: center;
+}
+
+/* ── Оверлей мультиплеера ───────────────────────────────────────────────── */
+
+.mp-overlay {
+  display: none; position: fixed; inset: 0;
+  background: var(--bg-overlay);
+  z-index: 100;
+  align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.mp-overlay.visible { display: flex; animation: fadeIn 0.25s ease-out; }
+
+.mp-overlay-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 420px;
+  width: 90%;
+}
+
+#mp-overlay-title {
+  font-family: var(--font-head);
+  font-size: clamp(2rem, 7vw, 3.2rem);
+  font-weight: 600;
+  color: var(--color-display);
+  text-shadow: 0 0 24px rgba(160, 200, 64, 0.6);
+  text-align: center;
+}
+
+#mp-overlay-subtitle {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  text-align: center;
+  max-width: 320px;
+}
+
+/* Финальная таблица */
+.mp-final-table {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mp-final-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-dark);
+  border-left: 3px solid var(--pcolor, var(--border-light));
+  border-radius: var(--radius);
+  padding: 8px 14px;
+  transition: background 0.2s;
+}
+.mp-final-row.is-me { background: rgba(160, 200, 64, 0.07); }
+
+.final-medal { font-size: 1.3rem; min-width: 28px; }
+.final-name  { flex: 1; font-size: 0.9rem; color: var(--color-text); }
+.final-score { font-family: var(--font-head); font-size: 1.1rem; color: var(--pcolor, var(--color-display)); }
+.final-wins  { font-size: 0.8rem; color: var(--color-muted); min-width: 40px; text-align: right; }
+
+/* Кнопки финального оверлея */
+.mp-overlay-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+
+.mp-overlay-actions .menu-btn { flex: 1; min-width: 140px; }
+.mp-overlay-actions .back-btn { padding: 10px 20px; }
+
+/* ── Адаптивность ───────────────────────────────────────────────────────── */
+
+@media (max-width: 480px) {
+  :root { --cell-size: clamp(22px, 7.5vw, 30px); }
+  .mp-card { width: 100%; padding: 14px 16px; }
+  .mp-scoreboard { gap: 5px; }
+  .mp-player-card { min-width: 70px; padding: 6px 8px; }
+  .mp-player-score { font-size: 1.4rem; }
+}
+
+/* ── Голосование за рестарт ─────────────────────────────────────────────── */
+
+.mp-restart-votes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.restart-vote-item {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  padding: 5px 12px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.restart-vote-item.voted {
+  color: var(--color-win);
+  border-color: var(--color-win);
+}
+
+.mp-left-notice {
+  font-size: 0.85rem;
+  color: var(--color-danger);
+  text-align: center;
+  padding: 8px 14px;
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius);
+  background: rgba(208, 64, 64, 0.08);
+  max-width: 320px;
+}

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Сапёр</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       ЭКРАН 1: Главное меню
+  ═══════════════════════════════════════════ -->
+  <div id="screen-menu" class="screen active">
+    <h1 class="game-title">💣 Сапёр</h1>
+    <div class="menu-buttons">
+      <button class="menu-btn" id="btn-solo">🧍 Одиночная игра</button>
+      <button class="menu-btn" id="btn-multi">👥 Мультиплеер</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       ЭКРАН 2: Одиночная игра
+  ═══════════════════════════════════════════ -->
+  <div id="screen-solo" class="screen">
+    <h1 class="game-title">💣 Сапёр</h1>
+
+    <div class="game-panel">
+      <div class="panel-top">
+        <div id="mine-count" class="lcd" title="Оставшиеся флаги">010</div>
+        <button id="status-face-btn" title="Новая игра">
+          <span id="status-face">🙂</span>
+        </button>
+        <div id="timer" class="lcd" title="Время">000</div>
+      </div>
+
+      <!-- Пресеты сложности -->
+      <div class="difficulty-presets">
+        <button class="diff-btn active" data-rows="9"  data-cols="9"  data-mines="10">🟢 Новичок</button>
+        <button class="diff-btn"        data-rows="16" data-cols="16" data-mines="40">🟡 Любитель</button>
+        <button class="diff-btn"        data-rows="16" data-cols="30" data-mines="99">🔴 Эксперт</button>
+        <button class="diff-btn"        data-rows=""   data-cols=""   data-mines=""  id="diff-custom">⚙️ Своё</button>
+      </div>
+
+      <!-- Кастомные настройки (скрыты по умолчанию) -->
+      <div class="settings" id="custom-settings" style="display:none">
+        <label>Строки   <input id="input-rows"  type="number" value="9"  min="2" max="30" /></label>
+        <label>Столбцы  <input id="input-cols"  type="number" value="9"  min="2" max="50" /></label>
+        <label>Мины     <input id="input-mines" type="number" value="10" min="1" max="500" /></label>
+      </div>
+
+      <button id="new-game-btn">Новая игра</button>
+
+      <div id="error-msg" class="error-msg"></div>
+      <div id="board"></div>
+    </div>
+
+    <button class="back-btn" id="solo-back">← Меню</button>
+
+    <div id="overlay">
+      <div id="overlay-title"></div>
+      <div id="overlay-message"></div>
+      <button id="overlay-btn">Играть снова</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       ЭКРАН 3: Мультиплеер — создать / войти
+  ═══════════════════════════════════════════ -->
+  <div id="screen-multi-menu" class="screen">
+    <h1 class="game-title">👥 Мультиплеер</h1>
+
+    <div class="mp-card">
+      <h2>Создать комнату</h2>
+      <label>Ваше имя
+        <input id="create-name" type="text" placeholder="Игрок 1" maxlength="20" />
+      </label>
+
+      <!-- Пресеты сложности для мультиплеера -->
+      <div class="difficulty-presets small">
+        <button class="diff-btn active" data-rows="9"  data-cols="9"  data-mines="10">🟢</button>
+        <button class="diff-btn"        data-rows="16" data-cols="16" data-mines="40">🟡</button>
+        <button class="diff-btn"        data-rows="16" data-cols="30" data-mines="99">🔴</button>
+        <button class="diff-btn"        data-custom="1">⚙️</button>
+      </div>
+      <div class="settings" id="mp-custom-settings" style="display:none">
+        <label>Строки  <input id="create-rows"  type="number" value="9"  min="2" max="30" /></label>
+        <label>Столбцы <input id="create-cols"  type="number" value="9"  min="2" max="50" /></label>
+        <label>Мины    <input id="create-mines" type="number" value="10" min="1" max="500" /></label>
+      </div>
+
+      <label>Количество игроков
+        <div class="player-count-selector">
+          <button class="pc-btn active" data-count="2">2</button>
+          <button class="pc-btn"        data-count="3">3</button>
+          <button class="pc-btn"        data-count="4">4</button>
+        </div>
+      </label>
+
+      <button class="menu-btn" id="btn-create-room">Создать</button>
+    </div>
+
+    <div class="mp-divider">— или —</div>
+
+    <div class="mp-card">
+      <h2>Войти в комнату</h2>
+      <label>Ваше имя
+        <input id="join-name" type="text" placeholder="Игрок 2" maxlength="20" />
+      </label>
+      <label>Код комнаты
+        <input id="join-code" type="text" placeholder="XKCD42" maxlength="6"
+               style="text-transform:uppercase;letter-spacing:0.2em" />
+      </label>
+      <button class="menu-btn" id="btn-join-room">Войти</button>
+    </div>
+
+    <div id="mp-menu-error" class="error-msg"></div>
+    <button class="back-btn" id="multi-menu-back">← Меню</button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       ЭКРАН 4: Ожидание игроков
+  ═══════════════════════════════════════════ -->
+  <div id="screen-waiting" class="screen">
+    <h1 class="game-title">⏳ Ожидание</h1>
+    <p class="waiting-text">Код вашей комнаты:</p>
+    <div id="room-code-display" class="room-code">------</div>
+    <p class="waiting-text muted">Передайте этот код другим игрокам</p>
+    <div id="waiting-players" class="waiting-players"></div>
+    <div class="spinner"></div>
+    <button class="menu-btn" id="btn-start-game" style="display:none">▶ Начать игру</button>
+    <p class="waiting-text muted" id="waiting-for-creator" style="display:none">Ожидаем, пока создатель начнёт игру…</p>
+    <button class="back-btn" id="waiting-back">← Отмена</button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       ЭКРАН 5: Мультиплеер — игра
+  ═══════════════════════════════════════════ -->
+  <div id="screen-mp-game" class="screen">
+    <div class="mp-header">
+      <h1 class="game-title small">💣 Сапёр</h1>
+      <div class="mp-round-badge" id="mp-round-badge">Раунд 1</div>
+    </div>
+
+    <!-- Табло игроков (динамически заполняется под 2-4 игроков) -->
+    <div class="mp-scoreboard" id="mp-scoreboard"></div>
+
+    <div class="mp-turn-indicator" id="mp-turn-label">Ожидание…</div>
+
+    <div class="game-panel">
+      <div class="panel-top">
+        <div id="mp-mine-count" class="lcd">010</div>
+        <div id="mp-status-face" class="face-display">🙂</div>
+        <div id="mp-timer" class="lcd">000</div>
+      </div>
+      <div id="mp-last-action" class="last-action"></div>
+      <div id="mp-error-msg" class="error-msg"></div>
+      <div id="mp-board"></div>
+    </div>
+
+    <button class="back-btn" id="mp-game-back">← Меню</button>
+
+    <!-- Финальный оверлей мультиплеера -->
+    <div id="mp-overlay" class="mp-overlay">
+      <div class="mp-overlay-inner">
+        <div id="mp-overlay-title"></div>
+        <div id="mp-overlay-subtitle"></div>
+
+        <!-- Финальная таблица результатов -->
+        <div id="mp-final-table" class="mp-final-table"></div>
+
+        <!-- Голосование за рестарт -->
+        <div id="mp-restart-votes" class="mp-restart-votes" style="display:none"></div>
+        <!-- Сообщение об уходе игрока -->
+        <div id="mp-left-notice" class="mp-left-notice" style="display:none"></div>
+
+        <!-- Кнопки -->
+        <div class="mp-overlay-actions">
+          <button id="mp-overlay-restart" class="menu-btn">🔄 Играть снова</button>
+          <button id="mp-overlay-menu"    class="back-btn">← В меню</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
